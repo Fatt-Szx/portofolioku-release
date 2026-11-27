@@ -2712,7 +2712,34 @@ section,
   font-size: 0.9rem;
   line-height: 1.4;
   color: color-mix(in srgb, var(--default-color), transparent 30%);
-  margin-bottom: 14px;
+  margin-bottom: 10px;
+  min-height: 2.55rem;
+  max-height: 2.55rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.portfolio .portfolio-card .portfolio-info .portfolio-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 12px;
+  min-height: 28px;
+  align-items: center;
+}
+
+.portfolio .portfolio-card .portfolio-info .portfolio-metrics span {
+  font-family: var(--default-font);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent-color), transparent 88%);
+  color: var(--accent-color);
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 72%);
+  white-space: nowrap;
 }
 
 .portfolio .portfolio-card .portfolio-info .portfolio-tags {
@@ -2720,6 +2747,8 @@ section,
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  min-height: 28px;
+  align-items: center;
 }
 
 .portfolio .portfolio-card .portfolio-info .portfolio-tags span {
@@ -2732,6 +2761,13 @@ section,
   background: var(--badge-blue-bg);
   color: var(--badge-blue-text);
   border: 1px solid var(--badge-blue-border);
+  white-space: nowrap;
+}
+
+.certificate-page .portfolio .portfolio-card .portfolio-info p {
+  min-height: auto;
+  max-height: none;
+  margin-bottom: 12px;
 }
 
 .portfolio .btn-primary {
