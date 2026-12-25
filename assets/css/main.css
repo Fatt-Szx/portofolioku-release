@@ -690,14 +690,17 @@ p {
   position: fixed;
   visibility: hidden;
   opacity: 0;
-  right: 16px;
-  bottom: -16px;
+  pointer-events: none;
+  right: 20px;
+  bottom: 80px;
   z-index: 99999;
   background-color: var(--accent-color);
   width: 44px;
   height: 44px;
-  border-radius: 50px;
-  transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease, visibility 0.3s ease;
+  border-radius: 50%;
+  transform: translateY(10px);
+  will-change: transform, opacity;
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease, visibility 0.25s ease;
 }
 
 .scroll-top i {
@@ -714,7 +717,41 @@ p {
 .scroll-top.active {
   visibility: visible;
   opacity: 1;
-  bottom: 16px;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/*--------------------------------------------------------------
+# Floating WhatsApp Button
+--------------------------------------------------------------*/
+.whatsapp-float {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: #25d366;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26);
+  z-index: 99998;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  background-color: #1ebe5d;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.34);
+}
+
+.whatsapp-float:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
 }
 
 /*--------------------------------------------------------------
@@ -2622,7 +2659,7 @@ section,
   height: 100%;
   object-fit: cover;
   object-position: top;
-  transition: object-position 3.5s ease-in-out;
+  transition: object-position 8s ease-in-out;
 }
 
 .portfolio .portfolio-card:hover .portfolio-img img {
@@ -2709,14 +2746,14 @@ section,
 
 .portfolio .portfolio-card .portfolio-info p {
   font-family: var(--default-font);
-  font-size: 0.9rem;
-  line-height: 1.4;
-  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  font-size: 0.87rem;
+  line-height: 1.42;
+  color: color-mix(in srgb, var(--default-color), transparent 28%);
   margin-bottom: 10px;
-  min-height: 2.55rem;
-  max-height: 2.55rem;
+  min-height: 3.75rem;
+  max-height: 3.75rem;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -2762,6 +2799,56 @@ section,
   color: var(--badge-blue-text);
   border: 1px solid var(--badge-blue-border);
   white-space: nowrap;
+}
+
+.portfolio .portfolio-card .portfolio-info .portfolio-tags span.tag-implementasi {
+  background: color-mix(in srgb, var(--accent-color), transparent 85%);
+  color: var(--accent-color);
+  border-color: color-mix(in srgb, var(--accent-color), transparent 60%);
+  font-weight: 600;
+}
+
+.portfolio .portfolio-card .portfolio-info .portfolio-tags span.tag-fun {
+  background: color-mix(in srgb, var(--default-color), transparent 92%);
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  border-color: color-mix(in srgb, var(--default-color), transparent 80%);
+}
+
+.portfolio .portfolio-card .portfolio-info .portfolio-tags span.tag-ongoing {
+  background: color-mix(in srgb, #f59e0b, transparent 84%);
+  color: #fbbf24;
+  border-color: color-mix(in srgb, #f59e0b, transparent 50%);
+  font-weight: 600;
+}
+
+.portfolio .portfolio-card .portfolio-img .portfolio-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color), transparent 88%), var(--bg-surface-subtle));
+  color: var(--heading-color);
+}
+
+.portfolio .portfolio-card .portfolio-img .portfolio-placeholder i {
+  font-size: 2.2rem;
+  color: var(--accent-color);
+}
+
+.portfolio .portfolio-card .portfolio-img .portfolio-placeholder strong {
+  font-family: var(--heading-font);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.portfolio .portfolio-card .portfolio-img .portfolio-placeholder span {
+  font-size: 0.78rem;
+  color: color-mix(in srgb, var(--default-color), transparent 35%);
 }
 
 .certificate-page .portfolio .portfolio-card .portfolio-info p {

@@ -74,6 +74,7 @@
   document.querySelectorAll('.navmenu .toggle-dropdown').forEach(navmenu => {
     navmenu.addEventListener('click', function(e) {
       e.preventDefault();
+      e.stopPropagation();
       this.parentNode.classList.toggle('active');
       this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
       e.stopImmediatePropagation();
@@ -104,16 +105,18 @@
       window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
     }
   }
-  scrollTop.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
+  if (scrollTop) {
+    scrollTop.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
     });
-  });
+  }
 
   window.addEventListener('load', toggleScrollTop);
-  document.addEventListener('scroll', toggleScrollTop);
+  document.addEventListener('scroll', toggleScrollTop, { passive: true });
 
   /**
    * Animation on scroll function and init
@@ -201,6 +204,23 @@
     let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
     let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
     let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
+    let baseFilter = '';
+
+    const params = new URLSearchParams(window.location.search);
+    const kategori = params.get('kategori');
+    const kategoriMap = {
+      implementasi: '.filter-implementasi',
+      projek: '.filter-implementasi',
+      fun: '.filter-fun',
+      'fun-projek': '.filter-fun'
+    };
+    if (kategori && kategoriMap[kategori]) {
+      baseFilter = kategoriMap[kategori];
+      filter = baseFilter;
+
+      const activeSubLink = document.querySelector(`#navmenu .dropdown ul a[href$="kategori=${kategori}"]`);
+      if (activeSubLink) activeSubLink.classList.add('active');
+    }
 
     let container = isotopeItem.querySelector('.isotope-container');
     let initIsotope = new Isotope(container, {
@@ -220,8 +240,10 @@
       filters.addEventListener('click', function() {
         isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
         this.classList.add('filter-active');
+        const selected = this.getAttribute('data-filter');
+        const combined = baseFilter ? (selected === '*' ? baseFilter : baseFilter + selected) : selected;
         initIsotope.arrange({
-          filter: this.getAttribute('data-filter')
+          filter: combined
         });
         if (typeof aosInit === 'function') {
           aosInit();
